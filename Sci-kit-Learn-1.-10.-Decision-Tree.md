@@ -30,7 +30,7 @@
 
 ---
 
-## 1.10.1. 분류(Classification)
+## 1.10.1. 분류 (Classification)
 [DecisionTreeClassifier](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html#sklearn.tree.DecisionTreeClassifier)는 데이터셋에 대한 다중(multi-class) 분류가 가능한 클래스이다.
 
 다른 분류기들과 마찬가지로, [DecisionTreeClassifier](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html#sklearn.tree.DecisionTreeClassifier)는 두 개의 배열(array) X, Y를 입력으로 받는다. 배열 X는 희박하거나 빽빽한, (n_samples, n_features)의 형태를 띄는 훈련 샘플 데이터이며 배열 Y는 정수값으로 (n_samples,)의 형태를 띄며 훈련 샘플에 대한 클래스 레이블 데이터이다.
@@ -121,3 +121,7 @@ Iris 데이터셋을 사용하여 다음과 같은 트리를 생성할 수 있�
 > **예제**
 > - [iris 데이터셋 의사결정 트리의 의사결정 표면(decision surface) 전시하기](https://scikit-learn.org/stable/auto_examples/tree/plot_iris_dtc.html#sphx-glr-auto-examples-tree-plot-iris-dtc-py)
 > - [의사결정 트리 구조 이해하기](https://scikit-learn.org/stable/auto_examples/tree/plot_unveil_tree_structure.html#sphx-glr-auto-examples-tree-plot-unveil-tree-structure-py)
+
+---
+
+## 1.10.2. 회귀 (Regression)
