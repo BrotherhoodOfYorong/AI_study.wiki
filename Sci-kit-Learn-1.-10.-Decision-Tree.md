@@ -28,6 +28,8 @@
 - XOR, 패리티, 멀티플렉서와 같이 의사결정 트리가 학습하기가 어려운 개념들이 존재한다.
 - 특정 클래스가 지배적이 되는, 편향된 트리가 생성될 수 있다. 따라서, 의사결정트리를 학습시키기 전에 데이터셋의 균형을 맞추는 것이 좋다.
 
+---
+
 ## 1.10.1. 분류(Classification)
 [DecisionTreeClassifier](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html#sklearn.tree.DecisionTreeClassifier)는 데이터셋에 대한 다중(multi-class) 분류가 가능한 클래스이다.
 
@@ -71,3 +73,7 @@ Iris 데이터셋을 사용하여 다음과 같은 트리를 생성할 수 있�
 >>> tree.plot_tree(clf)
 ```
 ![트리전시](https://scikit-learn.org/stable/_images/sphx_glr_plot_iris_dtc_002.png)
+
+export_graphviz exporter를 사용하여 트리를 Graphviz 포맷으로 익스포트 할 수 있다. conda 패키지 매니저를 사용하는 경우, graphviz 바이너리와 파이썬 패키지는 `conda install python-graphviz` 명령어를 통해 설치할 수 있다.
+
+아니면, graphviz 바이너리는 graphviz 프로젝트 홈페이지에서 다운로드 받을 수 있고, python wrapper는 `pip install graphviz` 명령어로 pypi를 통해 설치할 수 있다.
