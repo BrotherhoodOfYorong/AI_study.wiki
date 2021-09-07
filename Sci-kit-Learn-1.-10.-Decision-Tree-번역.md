@@ -6,7 +6,7 @@
 
 예를 들어, 아래의 예제에서 의사결정 트리는 if-then-else 규칙 세트를 이용하여 사인 곡선을 근사하기 위해 데이터를 학습한다. 트리가 깊어질수록, 모델은 더 핏(fit)해지고 의사결정 규칙은 복잡해진다.
 
-![의사결정트리](img/DT_01.png)
+![의사결정트리](https://scikit-learn.org/stable/_images/sphx_glr_plot_tree_regression_001.png)
 
 의사결정트리의 장점으로는 다음과 같은 것들이 있다.
 
