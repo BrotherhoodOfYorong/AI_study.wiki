@@ -1,0 +1,1 @@
+의사결정트리(Decision Trees, DTs)는 분류와 회귀를 위해 사용하는 비모수(비Non-parametric) 지도학습 방법이다.
