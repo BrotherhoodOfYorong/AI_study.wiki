@@ -74,6 +74,50 @@ Iris 데이터셋을 사용하여 다음과 같은 트리를 생성할 수 있�
 ```
 ![트리전시](https://scikit-learn.org/stable/_images/sphx_glr_plot_iris_dtc_002.png)
 
-export_graphviz exporter를 사용하여 트리를 Graphviz 포맷으로 익스포트 할 수 있다. conda 패키지 매니저를 사용하는 경우, graphviz 바이너리와 파이썬 패키지는 `conda install python-graphviz` 명령어를 통해 설치할 수 있다.
+[export_graphviz](https://scikit-learn.org/stable/modules/generated/sklearn.tree.export_graphviz.html#sklearn.tree.export_graphviz) 익스포터를 사용하여 트리를 [Graphviz](https://www.graphviz.org/) 포맷으로 익스포트 할 수 있다. [conda](https://conda.io/) 패키지 매니저를 사용하는 경우, graphviz 바이너리와 파이썬 패키지는 `conda install python-graphviz` 명령어를 통해 설치할 수 있다.
 
 아니면, graphviz 바이너리는 graphviz 프로젝트 홈페이지에서 다운로드 받을 수 있고, python wrapper는 `pip install graphviz` 명령어로 pypi를 통해 설치할 수 있다.
+
+아래는 앞서 iris 데이터셋으로 훈련한 트리를 graphviz로 익스포트 하는 예제이다; 익스포트한 결과물은 iris.pdf 파일로 저장된다:
+``` python
+>>> import graphviz 
+>>> dot_data = tree.export_graphviz(clf, out_file=None) 
+>>> graph = graphviz.Source(dot_data) 
+>>> graph.render("iris")
+```
+
+[export_graphviz](https://scikit-learn.org/stable/modules/generated/sklearn.tree.export_graphviz.html#sklearn.tree.export_graphviz) 익스포터는 클래스(또는 회귀 값)에 따른 노드의 색상을 변경하거나, 원하는 경우 변수와 클래스에 명시적 이름을 사용하는 등 다양한 미적 옵션도 제공한다. 주피터 노트북 또한 자동으로 이러한 플롯들을 인라인으로 렌더링한다:
+``` python
+>>> dot_data = tree.export_graphviz(clf, out_file=None, 
+...                      feature_names=iris.feature_names,  
+...                      class_names=iris.target_names,  
+...                      filled=True, rounded=True,  
+...                      special_characters=True)  
+>>> graph = graphviz.Source(dot_data)  
+>>> graph 
+```
+![트리출력](https://scikit-learn.org/stable/_images/iris.png)
+![디시젼 서페이스](https://scikit-learn.org/stable/_images/sphx_glr_plot_iris_dtc_001.png)
+
+[export_text](https://scikit-learn.org/stable/modules/generated/sklearn.tree.export_text.html#sklearn.tree.export_text) 함수를 사용하여 트리를 문자형 포맷으로 익스포트 할 수도 있다. 이 방법은 별도의 라이브러리 설치가 필요하지 않으며 더 간결하다:
+``` python
+>>> from sklearn.datasets import load_iris
+>>> from sklearn.tree import DecisionTreeClassifier
+>>> from sklearn.tree import export_text
+>>> iris = load_iris()
+>>> decision_tree = DecisionTreeClassifier(random_state=0, max_depth=2)
+>>> decision_tree = decision_tree.fit(iris.data, iris.target)
+>>> r = export_text(decision_tree, feature_names=iris['feature_names'])
+>>> print(r)
+|--- petal width (cm) <= 0.80
+|   |--- class: 0
+|--- petal width (cm) >  0.80
+|   |--- petal width (cm) <= 1.75
+|   |   |--- class: 1
+|   |--- petal width (cm) >  1.75
+|   |   |--- class: 2
+```
+
+> **예제**
+> - [iris 데이터셋 의사결정 트리의 의사결정 표면(decision surface) 전시하기](https://scikit-learn.org/stable/auto_examples/tree/plot_iris_dtc.html#sphx-glr-auto-examples-tree-plot-iris-dtc-py)
+> - [의사결정 트리 구조 이해하기](https://scikit-learn.org/stable/auto_examples/tree/plot_unveil_tree_structure.html#sphx-glr-auto-examples-tree-plot-unveil-tree-structure-py)
